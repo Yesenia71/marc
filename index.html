@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Marc</title>
+  <meta name="description" content="Una carta para Marc, mi hermano pequeño." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="cielo" aria-hidden="true"></canvas>
+
+  <!-- Sobre de entrada -->
+  <div id="sobre" class="sobre" role="button" tabindex="0" aria-label="Abrir la carta">
+    <div class="sobre-cuerpo">
+      <div class="sobre-solapa"></div>
+      <div class="sobre-sello">M</div>
+    </div>
+    <p class="sobre-texto">Hay algo para ti, Marc</p>
+    <p class="sobre-pista">toca para abrir</p>
+  </div>
+
+  <main id="contenido" class="oculto">
+
+    <!-- Portada -->
+    <section class="portada">
+      <p class="pequeno revelar">para</p>
+      <h1 class="nombre revelar">Marc</h1>
+      <p class="subtitulo revelar">mi hermano pequeño</p>
+      <div class="flecha revelar" aria-hidden="true">↓</div>
+    </section>
+
+    <!-- Carta -->
+    <section class="carta">
+      <div class="papel">
+        <p class="saludo revelar">Marc,</p>
+        <p class="revelar">Hay cosas que se dicen poco, y no porque no se sientan, sino porque cuesta encontrar el momento. Así que he decidido hacerte un sitio solo para decírtelas.</p>
+        <p class="revelar">No compartimos sangre, pero te quiero como a un hermano pequeño. De esos a los que miras y piensas: <em>qué suerte tengo de que estés en mi vida.</em></p>
+        <p class="revelar">Porque eso es lo que has hecho tú: hacerme un hueco en la tuya. Sin pedir nada a cambio, sin que te lo pidiera. Simplemente abriste la puerta y me dejaste entrar.</p>
+        <p class="revelar">Y quiero darte las gracias. De verdad. Desde muy dentro.</p>
+      </div>
+    </section>
+
+    <!-- Gracias por... -->
+    <section class="gracias">
+      <h2 class="titulo-seccion revelar">Gracias por…</h2>
+
+      <div class="tarjetas">
+        <article class="tarjeta revelar">
+          <span class="num">01</span>
+          <h3>Estar en todos los momentos</h3>
+          <p>En los buenos, en los raros y en los que pesaban. Siempre has estado. Y eso no lo hace cualquiera.</p>
+        </article>
+
+        <article class="tarjeta revelar">
+          <span class="num">02</span>
+          <h3>Hacerme parte de tu vida</h3>
+          <p>Dejarme entrar en tu mundo, en tu día a día, en tu gente. Es uno de los regalos más bonitos que me han hecho.</p>
+        </article>
+
+        <article class="tarjeta revelar">
+          <span class="num">03</span>
+          <h3>Compartir tus cosas conmigo</h3>
+          <p>Tus historias, tus planes, tus momentos. Cada vez que me cuentas algo, siento que confías en mí. Y lo guardo como un tesoro.</p>
+        </article>
+
+        <article class="tarjeta revelar">
+          <span class="num">04</span>
+          <h3>Hacerme reír cuando no podía</h3>
+          <p>Hubo días en que todo se me hacía cuesta arriba, y ahí estabas tú, sacándome una risa sin saber lo mucho que la necesitaba.</p>
+        </article>
+
+        <article class="tarjeta revelar">
+          <span class="num">05</span>
+          <h3>Enseñarme este lugar</h3>
+          <p>Sus calles, sus rincones, sus secretos. Me lo mostraste como quien enseña su casa. Y gracias a ti dejó de ser un sitio desconocido.</p>
+        </article>
+
+        <article class="tarjeta revelar">
+          <span class="num">06</span>
+          <h3>Ayudarme a acostumbrarme</h3>
+          <p>Cuando todo era nuevo y me sentía fuera de sitio, me ayudaste a encontrar el mío. Si hoy esto se siente un poco como hogar, es en gran parte por ti.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Deseos -->
+    <section class="deseos">
+      <h2 class="titulo-seccion revelar">Lo que te deseo</h2>
+      <p class="instruccion revelar">Toca cada estrella</p>
+
+      <div class="estrellas-deseo revelar">
+        <button class="estrella" data-deseo="Que nunca te falte gente que te quiera tanto como tú sabes querer.">★</button>
+        <button class="estrella" data-deseo="Que sigas siendo así: noble, divertido y auténtico. No cambies eso por nada.">★</button>
+        <button class="estrella" data-deseo="Que todo lo que sueñas te encuentre, y que cuando llegue, me lo cuentes el primero.">★</button>
+        <button class="estrella" data-deseo="Que cuando tengas un mal día, te acuerdes de que aquí hay alguien que estará para ti. Siempre.">★</button>
+        <button class="estrella" data-deseo="Que la vida te devuelva multiplicado todo lo bueno que das.">★</button>
+      </div>
+
+      <p id="deseo" class="deseo" aria-live="polite"></p>
+    </section>
+
+    <!-- Final -->
+    <section class="final">
+      <p class="revelar">Puede que no siempre te lo diga.</p>
+      <p class="revelar">Puede que no siempre sepa cómo.</p>
+      <p class="revelar">Pero quiero que lo sepas, hoy y siempre:</p>
+      <h2 class="te-quiero revelar">Te quiero, hermano.</h2>
+      <button id="corazon" class="boton-corazon revelar" aria-label="Enviar un abrazo">
+        <span>♥</span> Toca aquí y te mando un abrazo
+      </button>
+      <p class="firma revelar">Con todo mi cariño,<br />para siempre.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
